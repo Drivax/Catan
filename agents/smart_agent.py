@@ -1,7 +1,7 @@
 import random
 from collections import Counter
 from agents.base import Agent, Action
-from game.rules import RESOURCES, COST_ROAD, COST_SETTLEMENT, COST_CITY
+from game.rules import RESOURCES
 from game.map import get_corners
 
 
@@ -151,18 +151,11 @@ class SmartAgent(Agent):
         return Action('pass')
 
     def _has_port_access(self, board, vertex):
-        """Check if a vertex has access to any port"""
-        for port in board.ports:
-            if vertex in port['vertices']:
-                return True
-        return False
+        return any(vertex in port['vertices'] for port in board.ports)
+
 
     def _choose_robber_move(self, game, pid):
-        """AGGRESSIVE robber blocking - prioritize leader or dumb mode"""
         board = game.board
-        player = game.players[pid]
-        
-        # Find the leader
         leader_pid = max(range(game.num_players), key=lambda i: game.players[i].victory_points)
         
         # Dumb thief: always target leader
@@ -310,9 +303,6 @@ class SmartAgent(Agent):
         player = game.players[pid]
         ports = game.board.get_player_ports(pid)
 
-        total = sum(player.resources.values())
-        
-        # Already have everything needed? Don't trade
         can_build_settlement = all(player.resources.get(r, 0) >= 1 for r in ['wood', 'brick', 'sheep', 'wheat'])
         can_build_city = player.resources.get('wheat', 0) >= 2 and player.resources.get('ore', 0) >= 3
         
@@ -386,7 +376,6 @@ class SmartAgent(Agent):
             return None
             
         player = game.players[pid]
-        board = game.board
         
         # What do we need?
         settlement_needs = [r for r in ['wood', 'brick', 'sheep', 'wheat']
@@ -429,13 +418,6 @@ class SmartAgent(Agent):
             if opponent.resources.get(want, 0) == 0:
                 continue
             
-            # Find what opponent might want from us
-            opp_settlements = [v for v, (p, t) in board.buildings.items()
-                             if p == opponent_id and t == 'settlement']
-            opp_cities = [v for v, (p, t) in board.buildings.items()
-                         if p == opponent_id and t == 'city']
-            
-            # What does opponent need?
             opp_settlement_needs = [r for r in ['wood', 'brick', 'sheep', 'wheat']
                                    if opponent.resources.get(r, 0) == 0]
             opp_city_needs = []

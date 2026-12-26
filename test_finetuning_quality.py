@@ -7,7 +7,7 @@ from agents.random_agent import RandomAgent
 from game.core import CatanGame
 
 
-def test_agent_vs_opponents(test_agent, opponent_type='smart_default', num_games=100):
+def evaluate_agent(test_agent, opponent_type='smart_default', num_games=100):
     """Test an agent against different opponent types"""
     
     print(f"\nTesting vs {opponent_type.upper()}")
@@ -88,16 +88,16 @@ def main():
     )
     
     print("\n1. TESTING DEFAULT SMARTAGENT")
-    default_vs_default = test_agent_vs_opponents(default_agent, 'smart_default', num_games=100)
+    default_vs_default = evaluate_agent(default_agent, 'smart_default', num_games=100)
     
     print("\n2. TESTING FINE-TUNED SMARTAGENT vs DEFAULT SMARTAGENTS")
-    tuned_vs_default = test_agent_vs_opponents(tuned_agent, 'smart_default', num_games=100)
+    tuned_vs_default = evaluate_agent(tuned_agent, 'smart_default', num_games=100)
     
     print("\n3. TESTING FINE-TUNED SMARTAGENT vs RANDOM AGENTS")
-    tuned_vs_random = test_agent_vs_opponents(tuned_agent, 'random', num_games=100)
+    tuned_vs_random = evaluate_agent(tuned_agent, 'random', num_games=100)
     
     print("\n4. TESTING FINE-TUNED SMARTAGENT vs RANDOMIZED SMARTAGENTS")
-    tuned_vs_random_smart = test_agent_vs_opponents(tuned_agent, 'smart_random', num_games=100)
+    tuned_vs_random_smart = evaluate_agent(tuned_agent, 'smart_random', num_games=100)
     
     # Summary
     print("\n" + "=" * 60)

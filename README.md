@@ -1,14 +1,8 @@
 # Catan Simulator
 
-## Project Objective
-
-This project is a full Catan simulation written in Python.
-It was built to run many games quickly and compare agent strategies in a controlled way.
+Compare random and heuristic agents in four-player Catan games. The Python simulator includes parameter tuning and board visualization.
 
 ![Catan board overview](catan1.png)
-
-The core goal is practical: measure behavior, tune decision parameters, and understand which heuristics actually help in a 4-player game.
-The codebase includes a complete game engine, baseline and heuristic agents, a fine-tuning loop, and visual tools.
 
 ## Dataset
 
